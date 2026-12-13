@@ -332,11 +332,11 @@ pub(crate) const SAMPLER_DESCRIPTORS: u32 = SAMPLER_ARRAYS * SAMPLER_ELEMENTS;
 const SAMPLED_IMAGES: u32 = crate::arrays::SAMPLED_ELEMENTS + TEXTURES;
 
 /// Threads in one compute workgroup: Metal's most threads per threadgroup.
-pub(crate) const WORKGROUP_INVOCATIONS: u32 = 1024;
+pub(crate) const WORKGROUP_INVOCATIONS: u32 = 512;
 
 /// A compute workgroup's largest extent in each dimension. Metal allows 1024 threads along any
 /// axis; 64 along the third is the least a lab GPU offers.
-pub(crate) const WORKGROUP_SIZE: [u32; 3] = [1024, 1024, 64];
+pub(crate) const WORKGROUP_SIZE: [u32; 3] = [512, 512, 64];
 
 /// The least `timestampValidBits` Vulkan allows a queue family that has timestamps.
 pub(crate) const TIMESTAMP_BITS: u32 = 36;
