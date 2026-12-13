@@ -606,7 +606,6 @@ macro_rules! feature {
 pub(crate) const REQUIRED: &[Feature] = &[
     // A buffer's address is its device address, used directly by shaders.
     feature!(vulkan12.buffer_device_address => BufferDeviceAddress),
-    feature!(core.shader_int64 => ShaderInt64),
     // One descriptor array per image class, indexed by a resource ID read at run time.
     feature!(vulkan12.runtime_descriptor_array => RuntimeDescriptorArray),
     feature!(vulkan12.descriptor_binding_partially_bound => DescriptorBindingPartiallyBound),
@@ -711,7 +710,6 @@ pub(crate) const REQUIRED: &[Feature] = &[
     // A vertex function's `[[render_target_array_index]]` in a layered pass: one form, its `Layer`
     // output (written 0 for an index at or past the pass's length), in every pass. Every venue's
     // driver reports it.
-    feature!(vulkan12.shader_output_layer => ShaderOutputLayer),
     // Several viewports and scissors (`setViewports:count:`), and a vertex function's
     // `[[viewport_array_index]]`: one form, its `ViewportIndex` output (written 0 for an index at
     // or past the encoder's viewport count). Every venue's driver reports both.
@@ -800,6 +798,8 @@ pub(crate) const PORTABILITY_STATED: &[Feature] = &[
 /// The features the runtime uses only where the device reports them. Each answer chooses one of
 /// two forms; no other feature does.
 pub(crate) const OPTIONAL: &[Feature] = &[
+    feature!(core.shader_int64 => ShaderInt64),
+    feature!(vulkan12.shader_output_layer => ShaderOutputLayer),
     feature!(vulkan12.shader_float16 => ShaderFloat16),
     feature!(core.shader_storage_image_read_without_format => ShaderStorageImageReadWithoutFormat),
     feature!(vulkan12.shader_buffer_int64_atomics => ShaderBufferInt64Atomics),
